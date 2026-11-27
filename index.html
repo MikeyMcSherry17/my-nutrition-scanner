@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#182d27;font:16px/1.5 system-ui,sans-serif}main{max-width:680px;margin:auto;padding:24px 16px}h1{margin:0}p{margin:8px 0 16px}.muted{color:#586862}.card{background:white;border-radius:18px;padding:20px;margin:18px 0}button,input{font:inherit;min-height:48px;border-radius:10px}button{border:0;background:#2c6c55;color:white;padding:10px 16px;cursor:pointer}button:disabled{opacity:.45;cursor:default}.secondary{background:#e8eeeb;color:#183c2e}.row{display:flex;gap:8px;flex-wrap:wrap}video{width:100%;max-height:340px;background:#142a23;border-radius:12px;margin:12px 0}input{min-width:0;padding:8px;border:1px solid #b6c5be;width:100%}form{display:flex;gap:8px}label{display:block;margin-bottom:8px}#status{min-height:48px}ul{list-style:none;padding:0}li{border-bottom:1px solid #dae2de;padding:12px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}li input{width:80px}#send{width:100%}code{overflow-wrap:anywhere}
 </style></head><body><main>
-<h1>My Nutrition</h1><p class="muted">Barcode scanner · v0.1.0</p>
+<h1>My Nutrition</h1><p class="muted">Barcode scanner · v0.1.1</p>
 <section class="card"><h2>Scan shopping</h2><p>Hold a barcode steady. Move it away for a second before scanning another. To add the same item again, use “Scan same item again”.</p>
 <div id="status" role="status" aria-live="polite">Ready to start.</div>
 <video id="preview" autoplay playsinline muted hidden></video>
@@ -12,4 +12,4 @@
 <section class="card"><form id="manual"><div style="flex:1"><label for="barcode">Or enter a barcode</label><input id="barcode" inputmode="numeric" autocomplete="off" pattern="[0-9]{8,14}" required></div><button style="align-self:end">Add</button></form></section>
 <section class="card"><h2>Scanned batch</h2><p id="count">0 products · 0 items</p><ul id="batch"></ul><button id="send" disabled>Return batch to My Nutrition</button><p class="muted" id="connection">Open this scanner from My Nutrition to return your batch.</p></section>
 <p class="muted">Camera images stay on your device. This page has no access to your food diary or Google Sheets.</p>
-<script type="module" src="./scanner.js"></script></main></body></html>
+<script type="module" src="./scanner.js?v=0.1.1"></script></main></body></html>
