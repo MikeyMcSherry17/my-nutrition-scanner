@@ -121,7 +121,11 @@ window.addEventListener('message', event => {
       event.data?.type !== 'my-nutrition:batch-ack' || event.data.token !== token ||
       event.data.id !== pending?.id) return;
   clearInterval(retryTimer);
-  if (event.data.error) { pending = null; render(); status(event.data.error); return; }
+  if (event.data.error) {
+    for (const barcode of event.data.accepted || []) batch.delete(barcode);
+    pending = null; render(); $('start').disabled = false;
+    $('send').textContent = 'Return remaining batch'; status(event.data.error); return;
+  }
   pending = null; batch.clear(); render(); $('start').disabled = false;
   status('Batch received by My Nutrition. Return to the original tab to review product results.');
   $('connection').textContent = 'You can close this scanner tab.';
