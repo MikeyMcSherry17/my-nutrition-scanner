@@ -1,4 +1,5 @@
 import {validBarcode, ScanGate, batchRows} from './scan-core.js';
+import {unlockScanSound, showScanFeedback} from './scan-feedback.js';
 const $ = id => document.getElementById(id);
 const batch = new Map(), gate = new ScanGate();
 let stream = null, running = false, generation = 0, pending = null, retryTimer = null;
@@ -42,6 +43,7 @@ function add(value) {
   if ((batch.get(value) || 0) >= 99) { status('Maximum quantity is 99 per product.'); return; }
   batch.set(value, (batch.get(value) || 0) + 1); render();
   status('Added ' + value + '. Quantity: ' + batch.get(value));
+  showScanFeedback(value, batch.get(value));
   if (navigator.vibrate) navigator.vibrate(60);
 }
 function stop() {
@@ -51,6 +53,7 @@ function stop() {
   $('start').disabled = Boolean(pending); $('stop').disabled = true; $('repeat').disabled = true;
 }
 async function start() {
+  unlockScanSound();
   stop();
   const run = generation;
   $('start').disabled = true;
@@ -89,7 +92,7 @@ async function start() {
 $('start').addEventListener('click', start);
 $('stop').addEventListener('click', () => { stop(); status('Camera stopped.'); });
 $('repeat').addEventListener('click', () => { gate.reset(); status('Ready to count the same barcode once more.'); });
-$('manual').addEventListener('submit', e => { e.preventDefault(); add($('barcode').value.trim()); $('barcode').value = ''; });
+$('manual').addEventListener('submit', e => { e.preventDefault(); unlockScanSound(); add($('barcode').value.trim()); $('barcode').value = ''; });
 window.addEventListener('pagehide', stop);
 document.addEventListener('visibilitychange', () => { if (document.hidden && running) { stop(); status('Camera paused. Tap Start camera to resume.'); } });
 function sendPending() {
