@@ -58,7 +58,7 @@ async function start() {
     if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) throw Error('Camera requires a secure browser page.');
     if (!window.BarcodeDetector) throw Error('This browser has no barcode detector. Use Chrome on Android or manual entry.');
     const supported = await BarcodeDetector.getSupportedFormats();
-    const formats = ['ean_13','ean_8','upc_a','upc_e'].filter(f => supported.includes(f));
+    const formats = ['ean_13','ean_8','upc_a'].filter(f => supported.includes(f));
     if (!formats.length) throw Error('This browser does not support food barcode formats. Use manual entry.');
     const detector = new BarcodeDetector({formats});
     const camera = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}},audio:false});
@@ -101,7 +101,8 @@ function sendPending() {
 }
 $('send').addEventListener('click', () => {
   stop();
-  pending = {type:'my-nutrition:batch', token, id:crypto.randomUUID(), items:batchRows(batch)};
+  clearInterval(retryTimer);
+  pending = pending || {type:'my-nutrition:batch', token, id:crypto.randomUUID(), items:batchRows(batch)};
   render(); status('Returning batch. Keep both tabs open until confirmed.');
   sendPending(); let attempts = 0;
   retryTimer = setInterval(() => {
